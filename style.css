@@ -1,0 +1,72 @@
+/* Banana yellow and ink. Blue means one thing only: the guru, and any monkey that matches them. */
+:root {
+  --banana: #FFD43B; --peel: #F5C211; --ink: #24160B; --soft: #5A4110; --guru: #1B3CFF; --white: #FFFDF5; --loss: #B3261E;
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--banana); color: var(--ink); font: 400 1.0625rem/1.55 "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+.wrap { max-width: 68rem; margin-inline: auto; padding-inline: var(--gutter); }
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+h1, h2 { font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); max-width: 14ch; }
+h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); max-width: 20ch; }
+h3 { font-size: 1.25rem; line-height: 1.25; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top { padding-top: clamp(1.2rem, 3vw, 2rem); }
+.brand { font-weight: 800; font-size: 1.1rem; margin-bottom: clamp(1.4rem, 4vw, 2.6rem); }
+.lede { font-size: clamp(1.08rem, 2vw, 1.25rem); max-width: 38em; margin-top: 1rem; }
+.hint { color: var(--soft); }
+
+/* The claim reads as the guru's own sentence, so it is set in the guru's blue. */
+form { margin-top: clamp(1.8rem, 5vw, 3rem); }
+.sentence { color: var(--guru); font-weight: 700; font-size: clamp(1.6rem, 4.6vw, 2.9rem); line-height: 1.45; letter-spacing: -0.02em; }
+.sentence input { width: 2.9ch; min-width: 2.2ch; font: inherit; line-height: 1.1; letter-spacing: inherit; color: inherit; text-align: center; background: var(--white); border: 2px solid var(--guru); border-radius: .25em; padding: .02em .1em; appearance: textfield; -moz-appearance: textfield; box-sizing: content-box; }
+@supports (field-sizing: content) { .sentence input { field-sizing: content; width: auto; } }
+.sentence input::-webkit-inner-spin-button, .sentence input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.sentence input[aria-invalid="true"] { border-color: var(--loss); color: var(--loss); }
+.loss-row { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin-top: .9rem; font-size: 1.15rem; }
+select { font: inherit; font-weight: 600; color: var(--guru); background: var(--white); border: 2px solid var(--guru); border-radius: .5rem; padding: .35rem .5rem; min-height: 44px; }
+.error { color: var(--loss); font-weight: 700; }
+.error:not(:empty) { margin-top: .6rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; margin-top: 1.2rem; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: .6rem; padding: .45rem .9rem; min-height: 44px; cursor: pointer; }
+button:hover { background: var(--peel); }
+.go { background: var(--ink); color: var(--banana); font-weight: 800; font-size: 1.2rem; padding: .7rem 1.4rem; }
+.go:hover { background: #452C17; }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1rem; }
+.examples button { border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+.examples button:hover { background: none; text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--guru); outline-offset: 3px; }
+
+.stage { max-width: 80rem; margin: clamp(1.6rem, 4vw, 2.6rem) auto 0; padding-inline: clamp(.5rem, 2vw, 2rem); scroll-margin-top: .5rem; }
+.ticker { text-align: center; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; margin-bottom: .5rem; }
+canvas { display: block; width: 100%; height: clamp(340px, 56vh, 500px); }
+
+.verdict { padding-top: clamp(1.8rem, 4vw, 3rem); }
+.verdict[hidden] { display: none; }
+.explain { font-size: 1.2rem; max-width: 36em; margin-top: .9rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem 2.4rem; margin-top: 2rem; }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 3px solid var(--ink); padding-top: .6rem; }
+.facts dd { font-weight: 800; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+.facts dt { margin-top: .3rem; }
+.ask { margin-top: 2.4rem; }
+.ask ol { padding-left: 1.3em; margin-top: .6rem; max-width: 42em; }
+.ask li { margin-top: .35rem; }
+#copied { min-height: 1.6em; margin-top: .5rem; }
+
+.trap { background: var(--ink); color: var(--white); margin-top: clamp(3rem, 8vw, 5.5rem); padding-block: clamp(2.6rem, 7vw, 4.6rem); }
+.trap h2 { color: var(--banana); }
+.trap .hint { color: #D9C9A3; max-width: 44em; }
+.slider { display: block; margin-top: 2rem; font-size: 1.15rem; max-width: 40rem; }
+.slider output { color: var(--banana); font-weight: 800; }
+.slider input { display: block; width: 100%; height: 44px; accent-color: var(--banana); cursor: pointer; }
+.trap :focus-visible { outline-color: var(--banana); }
+.trap-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; margin-top: 1rem; font-size: 1.2rem; }
+.trap-result strong { font-size: clamp(3.4rem, 10vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--banana); font-variant-numeric: tabular-nums; }
+#account { display: block; width: 100%; height: clamp(180px, 30vw, 300px); margin-block: 1.2rem .6rem; }
+
+.how { padding-top: clamp(2.6rem, 7vw, 4.6rem); }
+.how p { max-width: 42em; margin-top: 1rem; }
+footer { padding-block: 2.6rem; color: var(--soft); }
+@media (max-width: 34rem) { .actions > button { width: 100%; } .examples { width: 100%; } }
