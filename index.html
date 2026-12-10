@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>500 Monkeys: is that trading guru skilled or lucky?</title>
+<meta name="description" content="Type in a trading guru's win record and see how many of 500 monkeys trading at random do just as well.">
+<meta name="theme-color" content="#FFD43B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <p class="brand">500 Monkeys</p>
+  <h1>Is that trading guru skilled, or just lucky?</h1>
+  <p class="lede">Type in the record they brag about. We’ll have 500 monkeys trade at random and see how many do just as well.</p>
+</header>
+
+<main>
+  <section class="wrap" aria-label="The guru's claim">
+    <form id="claim" novalidate>
+      <p class="sentence">
+        “I won <label><span class="sr">Winning trades</span><input id="wins" type="number" inputmode="numeric" min="0" max="1000" value="18" required></label>
+        of my last <label><span class="sr">Total trades</span><input id="trades" type="number" inputmode="numeric" min="1" max="1000" value="25" required></label> trades.”
+      </p>
+      <p class="loss-row">
+        <label for="loss">A typical loss is</label>
+        <select id="loss">
+          <option value="0.5">half the size of</option>
+          <option value="1" selected>the same size as</option>
+          <option value="2">2 times the size of</option>
+          <option value="3">3 times the size of</option>
+          <option value="5">5 times the size of</option>
+          <option value="9">9 times the size of</option>
+        </select>
+        <span>a typical win.</span>
+      </p>
+      <p class="hint">They didn’t say? Leave it as it is, and ask them.</p>
+      <p id="error" class="error" role="alert"></p>
+      <div class="actions">
+        <button class="go" type="submit">Send in the monkeys</button>
+        <p class="examples">Or try
+          <button type="button" data-claim="45,50,9">45 of 50, with big losses</button>
+          <button type="button" data-claim="65,100,1">65 of 100</button>
+          <button type="button" data-claim="40,50,1">40 of 50</button>
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <section id="stage" class="stage" aria-label="The monkeys">
+    <p id="ticker" class="ticker">500 monkeys, ready to trade</p>
+    <canvas id="crowd" role="img" aria-label="A crowd of 500 monkeys waiting to trade"></canvas>
+  </section>
+
+  <section id="verdict" class="wrap verdict" hidden>
+    <div aria-live="polite">
+      <h2 id="headline"></h2>
+      <p id="explain" class="explain"></p>
+    </div>
+    <dl class="facts">
+      <div><dt>One monkey’s chance of matching the guru</dt><dd id="f-chance"></dd></div>
+      <div><dt>Monkeys that match in an average crowd of 500</dt><dd id="f-expected"></dd></div>
+      <div><dt>Trades to ask for at this win rate</dt><dd id="f-needed"></dd></div>
+    </dl>
+    <div class="ask">
+      <h3>Send the guru these questions</h3>
+      <ol id="questions"></ol>
+      <div class="actions">
+        <button type="button" id="copy">Copy questions</button>
+        <button type="button" id="share">Copy link to this result</button>
+        <button type="button" id="again">Run new monkeys</button>
+      </div>
+      <p id="copied" class="hint" role="status"></p>
+    </div>
+  </section>
+
+  <section class="trap" aria-labelledby="trap-title">
+    <div class="wrap">
+      <h2 id="trap-title">A high win rate alone proves nothing</h2>
+      <p class="lede">Take small wins and let the losses run. You’ll win most of your trades, and still make no money.</p>
+      <label class="slider" for="size">When this trader loses, the loss is <output id="size-out" for="size">9 times</output> the size of a win
+        <input id="size" type="range" min="1" max="19" step="1" value="9"></label>
+      <p class="trap-result"><strong id="trap-rate">90%</strong> <span>of trades won, with no skill at all</span></p>
+      <svg id="account" viewBox="0 0 1000 300" role="img" aria-labelledby="account-text"></svg>
+      <p id="account-text" class="hint"></p>
+    </div>
+  </section>
+
+  <section class="wrap how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <p><strong>The monkeys have no skill.</strong> They win exactly often enough to break even. If wins and losses are the same size, that’s a coin flip.</p>
+    <p><strong>There are 500 because you only see the winners.</strong> Many people post their trades, and the lucky ones get noticed. So we ask whether anyone in a crowd could have done this by chance. The real crowd is probably bigger.</p>
+    <p><strong>“Trades to ask for”</strong> is how long the record must be, at the same win rate, before there’s less than a 5% chance that any of the 500 monkeys matches it.</p>
+    <p><strong>What it can’t see.</strong> It takes the claim as true. It assumes trades don’t affect each other, every win is one size and every loss is another, and it ignores fees. Passing means luck is a poor explanation. It doesn’t mean the record is honest or will continue.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>This checks claims. It isn’t investment advice. Nothing you type leaves your browser.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
