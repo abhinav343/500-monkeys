@@ -62,9 +62,9 @@
       <p id="explain" class="explain"></p>
     </div>
     <dl class="facts">
-      <div><dt>One monkey’s chance of matching the guru</dt><dd id="f-chance"></dd></div>
-      <div><dt>Monkeys that match in an average crowd of 500</dt><dd id="f-expected"></dd></div>
-      <div><dt>Trades to ask for at this win rate</dt><dd id="f-needed"></dd></div>
+      <div><dt>Chance that one random monkey does as well as the guru</dt><dd id="f-chance"></dd></div>
+      <div><dt>Random monkeys out of 500 that match the guru</dt><dd id="f-expected"></dd></div>
+      <div><dt>How many trades to ask to see</dt><dd id="f-needed"></dd></div>
     </dl>
     <div class="ask">
       <h3>Send the guru these questions</h3>
@@ -82,7 +82,7 @@
     <div class="wrap">
       <h2 id="trap-title">A high win rate alone proves nothing</h2>
       <p class="lede">Take small wins and let the losses run. You’ll win most of your trades, and still make no money.</p>
-      <label class="slider" for="size">When this trader loses, the loss is <output id="size-out" for="size">9 times</output> the size of a win
+      <label class="slider" for="size">Drag the slider. When this trader loses, the loss is <output id="size-out" for="size">9 times</output> the size of a win
         <input id="size" type="range" min="1" max="19" step="1" value="9"></label>
       <p class="trap-result"><strong id="trap-rate">90%</strong> <span>of trades won, with no skill at all</span></p>
       <svg id="account" viewBox="0 0 1000 300" role="img" aria-labelledby="account-text"></svg>
@@ -94,7 +94,7 @@
     <h2 id="how-title">How it works</h2>
     <p><strong>The monkeys have no skill.</strong> They win exactly often enough to break even. If wins and losses are the same size, that’s a coin flip.</p>
     <p><strong>There are 500 because you only see the winners.</strong> Many people post their trades, and the lucky ones get noticed. So we ask whether anyone in a crowd could have done this by chance. The real crowd is probably bigger.</p>
-    <p><strong>“Trades to ask for”</strong> is how long the record must be, at the same win rate, before there’s less than a 5% chance that any of the 500 monkeys matches it.</p>
+    <p><strong>“How many trades to ask to see”</strong> is how long the record must be, at the same win rate, before there’s less than a 5% chance that any of the 500 monkeys matches it.</p>
     <p><strong>What it can’t see.</strong> It takes the claim as true. It assumes trades don’t affect each other, every win is one size and every loss is another, and it ignores fees. Passing means luck is a poor explanation. It doesn’t mean the record is honest or will continue.</p>
   </section>
 </main>
